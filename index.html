@@ -27,24 +27,211 @@
       * {
         font-family: "Manrope", sans-serif;
       }
+      
+      /* Smooth scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Fade in animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      
+      @keyframes pulse {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      
+      @keyframes shimmer {
+        0% {
+          background-position: -1000px 0;
+        }
+        100% {
+          background-position: 1000px 0;
+        }
+      }
+      
+      .animate-fadeInUp {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      
+      .animate-fadeInLeft {
+        animation: fadeInLeft 0.8s ease-out forwards;
+      }
+      
+      .animate-fadeInRight {
+        animation: fadeInRight 0.8s ease-out forwards;
+      }
+      
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+      
+      .delay-400 {
+        animation-delay: 0.4s;
+      }
+      
+      /* Button hover effects */
+      .btn-gradient {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+      
+      .btn-gradient::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+        z-index: -1;
+      }
+      
+      .btn-gradient:hover::before {
+        left: 100%;
+      }
+      
+      /* Card hover effects */
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px) scale(1.02);
+      }
+      
+      /* Image zoom effect */
+      .img-zoom {
+        overflow: hidden;
+      }
+      
+      .img-zoom img {
+        transition: transform 0.5s ease;
+      }
+      
+      .img-zoom:hover img {
+        transform: scale(1.1);
+      }
+      
+      /* Gradient text animation */
+      .gradient-text {
+        background: linear-gradient(90deg, #FF8938, #F00214, #FF8938);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shimmer 3s linear infinite;
+      }
+      
+      /* Link underline animation */
+      .link-underline {
+        position: relative;
+      }
+      
+      .link-underline::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #FF8938, #F00214);
+        transition: width 0.3s ease;
+      }
+      
+      .link-underline:hover::after {
+        width: 100%;
+      }
+      
+      /* Glow effect */
+      .glow-effect:hover {
+        box-shadow: 0 0 20px rgba(255, 137, 56, 0.6), 0 0 40px rgba(240, 2, 20, 0.4);
+      }
+      
+      /* Rotate on hover */
+      .rotate-hover {
+        transition: transform 0.3s ease;
+      }
+      
+      .rotate-hover:hover {
+        transform: rotate(5deg) scale(1.05);
+      }
+      
+      /* Initial state for animations */
+      .fade-in-section {
+        opacity: 0;
+      }
     </style>
   </head>
   <body>
     <!-- banner -->
-    <section
-      class="grid grid-cols-1 md:grid-cols-2 container mx-auto"
-    >
-      <div class="banner-left space-y-[30px]">
-        <h2 class="text-[80px] font-bold">
-          It's good <br />tea time at The <br />
-          Tea House
+    <section class="grid grid-cols-1 md:grid-cols-2 container mx-auto px-6 md:px-8 lg:px-12 py-10 md:py-20 gap-8">
+      <div class="banner-left space-y-5 md:space-y-[30px] flex flex-col justify-center">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight animate-fadeInLeft">
+          It's good tea time at The Tea House
         </h2>
-        <p class="text-[#777777]">
-          Tea and Botanical Solutions Supplier Give Optimum <br />
-          Satisfaction To Your Taste Buds.
+        <p class="text-[#777777] text-sm sm:text-base md:text-lg leading-relaxed animate-fadeInLeft delay-200">
+          Tea and Botanical Solutions Supplier Give Optimum Satisfaction To Your Taste Buds.
         </p>
         <button
-          class="py-3 px-5 rounded-md text-white font-semibold bg-linear-to-r from-[#FF8938] to-[#FF0000]"
+          class="py-3 px-6 rounded-lg text-white font-bold bg-gradient-to-r from-[#FF8938] to-[#F00214] hover:shadow-2xl transition-all duration-300 inline-flex items-center gap-2 w-fit btn-gradient animate-fadeInLeft delay-300 hover:scale-105"
         >
           Explore More
           <span class="-rotate-45 inline-block"
@@ -52,81 +239,341 @@
           ></span>
         </button>
       </div>
-      <div class="banner-right flex justify-end items-end relative">
-        <img src="images/banner.png" alt="" />
+      <div class="banner-right flex justify-center md:justify-end items-center relative animate-fadeInRight">
+        <img src="images/banner.png" alt="Tea drinks" class="max-w-full h-auto w-full animate-float" />
         <!-- rating div -->
         <div
-          class="bg-white rounded-xl shadow-2xl flex justify-center items-center gap-4 w-[250px] absolute bottom-[15px] left-[200px] py-[25px] px-[15px]"
+          class="bg-white rounded-lg md:rounded-xl shadow-2xl flex items-center gap-2 sm:gap-3 md:gap-4 w-[180px] sm:w-[200px] md:w-[250px] absolute bottom-2 sm:bottom-5 md:bottom-8 lg:bottom-[15px] left-1/2 -translate-x-1/2 sm:left-4 sm:translate-x-0 md:left-8 lg:left-[180px] xl:left-[200px] py-3 sm:py-4 md:py-[25px] px-2 sm:px-3 md:px-[15px] animate-fadeInUp delay-400 hover:shadow-3xl transition-all duration-300 hover:scale-105"
         >
-          <img src="images/banner-rating.png" alt="" />
+          <img src="images/banner-rating.png" alt="Star rating" class="w-8 sm:w-10 md:w-12" />
           <div>
-            <h2 class="text-2xl font-bold">5.00</h2>
-            <p>Trust Pilot Ratings</p>
+            <h2 class="text-lg sm:text-xl md:text-2xl font-bold">5.00</h2>
+            <p class="text-[10px] sm:text-xs md:text-sm text-gray-600">Trust Pilot Ratings</p>
           </div>
         </div>
       </div>
     </section>
     <!-- features section -->
-    <section class="container mx-auto my-[90px]">
+    <section class="container mx-auto my-16 md:my-[90px] px-6 md:px-8 lg:px-12 fade-in-section">
       <!-- features section header -->
-      <div>
-        <h2 class="font-bold text-[45px] text-center max-w-[65%] mx-auto">
+      <div class="mb-8 md:mb-12">
+        <h2 class="font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-[45px] text-center max-w-[95%] md:max-w-[65%] mx-auto mb-4 md:mb-5 animate-fadeInUp">
           Our Featured Products
         </h2>
-        <p class="text-center text-[#777777] mb-[50px]">
+        <p class="text-center text-[#777777] text-xs sm:text-sm md:text-base max-w-[95%] md:max-w-[800px] mx-auto leading-relaxed">
           There are many variations of passages of Lorem Ipsum available, but
           the majority have suffered alteration in some form, by injected
           humour, or randomised words which don't look even slightly believable.
         </p>
       </div>
-      <div class="featured-card-parent grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <div
+        class="featured-card-parent grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+      >
         <div
-          class="featured-card bg-linear-to-b from-[#F4F4F4] to-[#f4f4f400] p-7 text-center rounded-md"
+          class="featured-card bg-gradient-to-b from-[#F4F4F4] to-[#f4f4f400] p-4 sm:p-5 md:p-7 text-center rounded-lg hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-100"
         >
-          <img src="images/tea-1.png" alt="" class="mx-auto mb-5" />
-          <h2 class="font-semibold text-xl">Milk Tea</h2>
-          <p class="text-[#777777]">Creamer could be replaced by fresh milk</p>
+          <img src="images/tea-1.png" alt="Milk Tea" class="mx-auto mb-3 md:mb-4 lg:mb-5 w-16 sm:w-20 md:w-24 lg:w-auto rotate-hover" />
+          <h2 class="font-bold text-base sm:text-lg md:text-xl mb-1 md:mb-2">Milk Tea</h2>
+          <p class="text-[#777777] text-[10px] xs:text-xs sm:text-sm md:text-base leading-relaxed">Creamer could be replaced by fresh milk</p>
         </div>
         <div
-          class="featured-card bg-linear-to-b from-[#F4F4F4] to-[#f4f4f400] p-7 text-center rounded-md"
+          class="featured-card bg-gradient-to-b from-[#F4F4F4] to-[#f4f4f400] p-4 sm:p-5 md:p-7 text-center rounded-lg hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-200"
         >
-          <img src="images/tea-2.png" alt="" class="mx-auto mb-5"/>
-          <h2 class="font-semibold text-xl">Black Tea</h2>
-          <p class="text-[#777777]">Creamer could be replaced by fresh milk</p>
+          <img src="images/tea-2.png" alt="Black Tea" class="mx-auto mb-3 md:mb-4 lg:mb-5 w-16 sm:w-20 md:w-24 lg:w-auto rotate-hover" />
+          <h2 class="font-bold text-base sm:text-lg md:text-xl mb-1 md:mb-2">Black Tea</h2>
+          <p class="text-[#777777] text-[10px] xs:text-xs sm:text-sm md:text-base leading-relaxed">Creamer could be replaced by fresh milk</p>
         </div>
         <div
-          class="featured-card bg-linear-to-b from-[#F4F4F4] to-[#f4f4f400] p-7 text-center rounded-md"
+          class="featured-card bg-gradient-to-b from-[#F4F4F4] to-[#f4f4f400] p-4 sm:p-5 md:p-7 text-center rounded-lg hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-300"
         >
-          <img src="images/tea-3.png" alt="" class="mx-auto mb-5"/>
-          <h2 class="font-semibold text-xl">Green Tea</h2>
-          <p class="text-[#777777]">Creamer could be replaced by fresh milk</p>
+          <img src="images/tea-3.png" alt="Green Tea" class="mx-auto mb-3 md:mb-4 lg:mb-5 w-16 sm:w-20 md:w-24 lg:w-auto rotate-hover" />
+          <h2 class="font-bold text-base sm:text-lg md:text-xl mb-1 md:mb-2">Green Tea</h2>
+          <p class="text-[#777777] text-[10px] xs:text-xs sm:text-sm md:text-base leading-relaxed">Creamer could be replaced by fresh milk</p>
         </div>
         <div
-          class="featured-card bg-linear-to-b from-[#F4F4F4] to-[#f4f4f400] p-7 text-center rounded-md"
+          class="featured-card bg-gradient-to-b from-[#F4F4F4] to-[#f4f4f400] p-4 sm:p-5 md:p-7 text-center rounded-lg hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-400"
         >
-          <img src="images/tea-4.png" alt="" class="mx-auto mb-5"/>
-          <h2 class="font-semibold text-xl">Lemon Tea</h2>
-          <p class="text-[#777777]">Creamer could be replaced by fresh milk</p>
+          <img src="images/tea-4.png" alt="Lemon Tea" class="mx-auto mb-3 md:mb-4 lg:mb-5 w-16 sm:w-20 md:w-24 lg:w-auto rotate-hover" />
+          <h2 class="font-bold text-base sm:text-lg md:text-xl mb-1 md:mb-2">Lemon Tea</h2>
+          <p class="text-[#777777] text-[10px] xs:text-xs sm:text-sm md:text-base leading-relaxed">Creamer could be replaced by fresh milk</p>
         </div>
       </div>
     </section>
     <!-- great tea section -->
-     <section class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-[90px]">
-        <div class="great-tea-left gap-[30px] grid grid-cols-2  grid-rows-3">
-            <div class="bg-linear-to-r from-[#FF0000] to-[#FF8938] opacity-10 rounded-md"></div>
-            <div class="row-span-2 flex justify-center items-center bg-[#e6a6231a] rounded-md"><img src="images/fresh-1.png" alt=""></div>
-            <div class="row-span-2 flex justify-center items-center bg-[#e6a6231a] rounded-md"> <img src="images/fresh-2.png" alt=""></div>
-            <div class="bg-linear-to-r from-[#d9d9d9] to-[#ffffff00] rounded-md"></div>
+    <section
+      class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 mb-16 md:mb-[90px] px-6 md:px-8 lg:px-12 fade-in-section"
+    >
+      <div class="great-tea-left gap-4 sm:gap-6 md:gap-[30px] grid grid-cols-2 grid-rows-3 order-2 md:order-1 animate-fadeInLeft">
+        <div
+          class="bg-gradient-to-r from-[#FF0000] to-[#FF8938] opacity-10 rounded-lg"
+        ></div>
+        <div
+          class="row-span-2 flex justify-center items-center bg-[#e6a6231a] rounded-lg"
+        >
+          <img src="images/fresh-1.png" alt="Fresh tea" class="max-w-full h-auto" />
         </div>
-        <div class="great-tea-right space-y-4">
-            <h2 class="text-[45px] font-bold">Great Tea, Freshly <br> Presented</h2>
-            <p class="text-[#777777]">The meaning of gong cha is chanese is to provide the best tea to emperor from all possessions . It represents the highest quality and self expectation. Establishing in 2006, Gong cha had been deeply appreciated by its custoers  because of good words of mouth and unique customized service orginated from Taiwan.</p>
-            <h2 class="font-bold text-[20px]">Unique Taste</h2>
-            <p  class="text-[#777777]">A Unique and different style from other teapots gives a <br> luxurious and minimalist impression</p>
-            <h2 class="font-bold text-[20px]">Premium Quality</h2>
-            <p class="text-[#777777]">Premium Quality that makes tea more elegant and more <br> durable when you use it.</p>
+        <div
+          class="row-span-2 flex justify-center items-center bg-[#e6a6231a] rounded-lg"
+        >
+          <img src="images/fresh-2.png" alt="Fresh tea leaves" class="max-w-full h-auto" />
         </div>
+        <div
+          class="bg-gradient-to-r from-[#d9d9d9] to-[#ffffff00] rounded-lg"
+        ></div>
+      </div>
+      <div class="great-tea-right space-y-4 md:space-y-5 order-1 md:order-2 animate-fadeInRight">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[45px] font-extrabold leading-tight">
+          Great Tea, Freshly Presented
+        </h2>
+        <p class="text-[#777777] text-xs sm:text-sm md:text-base leading-relaxed">
+          The meaning of gong cha is chanese is to provide the best tea to
+          emperor from all possessions . It represents the highest quality and
+          self expectation. Establishing in 2006, Gong cha had been deeply
+          appreciated by its custoers because of good words of mouth and unique
+          customized service orginated from Taiwan.
+        </p>
+        <h2 class="font-extrabold text-base sm:text-lg md:text-[20px] mt-6 md:mt-8">Unique Taste</h2>
+        <p class="text-[#777777] text-xs sm:text-sm md:text-base leading-relaxed">
+          A Unique and different style from other teapots gives a luxurious and minimalist impression
+        </p>
+        <h2 class="font-extrabold text-base sm:text-lg md:text-[20px] mt-5 md:mt-6">Premium Quality</h2>
+        <p class="text-[#777777] text-xs sm:text-sm md:text-base leading-relaxed">
+          Premium Quality that makes tea more elegant and more durable when you use it.
+        </p>
+      </div>
+    </section>
 
-     </section>
+    <!-- meet our super clients -->
+    <section
+      class="container mx-auto mb-16 md:mb-[90px] px-6 md:px-8 lg:px-12 fade-in-section"
+    >
+      <div class="bg-gradient-to-r from-[#FF8938] to-[#F00214] p-6 sm:p-8 md:p-12 lg:p-16 xl:p-[70px] rounded-xl grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-8 glow-effect transition-all duration-500">
+      <div class="text-white flex items-center animate-fadeInLeft">
+        <div class="space-y-4 md:space-y-5">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[45px] font-extrabold leading-tight">
+            Meet Our Super Clients
+          </h2>
+          <p class="font-medium text-[#F4F4F4] text-xs sm:text-sm md:text-base leading-relaxed">
+            There are many variations of passages of Lorem Ipsum available, but
+            the majority have suffered alteration in some form, by injected
+            humour, or randomised words which don't look even slightly
+            believable.
+          </p>
+          <button class="py-3 px-6 rounded-lg bg-white font-bold hover:shadow-2xl transition-all duration-300 btn-gradient hover:scale-105">
+            <span
+              class="bg-gradient-to-r from-[#FF8938] to-[#F00214] bg-clip-text text-transparent"
+              >Show All</span
+            >
+          </button>
+        </div>
+      </div>
+      <div class="relative pl-0 lg:pl-[100px] mt-8 lg:mt-0 animate-fadeInRight">
+        <div
+          class="bg-white rounded-lg p-4 sm:p-5 md:p-6 w-full sm:w-[400px] lg:w-[433px] space-y-2 sm:space-y-3 relative lg:absolute lg:-left-2.5 lg:top-[100px] z-50 opacity-100 hover:shadow-2xl transition-all duration-300 hover:scale-105"
+        >
+          <p class="text-[#777777] text-sm md:text-base">
+            We are providing the best and suitable home insurance services for
+            the people who are interested to treatment
+          </p>
+          <h2 class="font-bold text-lg md:text-xl">Ilham Yuda</h2>
+          <h3 class="text-[#5D5A6F] font-semibold text-sm md:text-base">Businessman</h3>
+          <div
+            class="absolute -top-5 -left-5 md:-top-[30px] md:-left-[30px] bg-white rounded-full p-1"
+          >
+            <img src="images/client.png" alt="Client photo" class="w-12 md:w-auto" />
+          </div>
+          <img
+            src="images/circles.png"
+            alt="Decorative circles"
+            class="absolute right-3 bottom-3 md:right-4 md:bottom-4 w-6 md:w-auto"
+          />
+        </div>
+        <div
+          class="bg-white rounded-lg p-5 md:p-6 w-full sm:w-[400px] lg:w-[433px] space-y-3 relative mb-[50px] opacity-20 hidden lg:block"
+        >
+          <p class="text-[#777777] text-sm md:text-base">
+            We are providing the best and suitable home insurance services for
+            the people who are interested to treatment
+          </p>
+          <h2 class="font-bold text-lg md:text-xl">Ilham Yuda</h2>
+          <h3 class="text-[#5D5A6F] font-semibold text-sm md:text-base">Businessman</h3>
+          <div
+            class="absolute -top-5 -left-5 md:-top-[30px] md:-left-[30px] bg-white rounded-full p-1"
+          >
+            <img src="images/client.png" alt="Client photo" class="w-12 md:w-auto" />
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-lg p-5 md:p-6 w-full sm:w-[400px] lg:w-[433px] space-y-3 relative opacity-20 hidden lg:block"
+        >
+          <p class="text-[#777777] text-sm md:text-base">
+            We are providing the best and suitable home insurance services for
+            the people who are interested to treatment
+          </p>
+          <h2 class="font-bold text-lg md:text-xl">Ilham Yuda</h2>
+          <h3 class="text-[#5D5A6F] font-semibold text-sm md:text-base">Businessman</h3>
+          <div
+            class="absolute -top-5 -left-5 md:-top-[30px] md:-left-[30px] bg-white rounded-full p-1"
+          >
+            <img src="images/client.png" alt="Client photo" class="w-12 md:w-auto" />
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- news and events section -->
+    <section class="container mx-auto my-16 md:my-[90px] px-6 md:px-8 lg:px-12 fade-in-section">
+      <!-- section header -->
+      <div class="mb-8 md:mb-12">
+        <h2 class="font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-[45px] text-center mb-4 md:mb-5 animate-fadeInUp">News & Events</h2>
+        <p class="text-center text-[#777777] text-xs sm:text-sm md:text-base max-w-[95%] md:max-w-[65%] mx-auto leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but
+          the majority have suffered alteration in some form, by injected
+          humour, or randomised words which don't look even slightly believable.
+        </p>
+      </div>
+      <!-- news cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <!-- card 1 -->
+        <div class="border border-gray-200 rounded-lg p-4 md:p-5 space-y-3 md:space-y-4 hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-100">
+          <img src="images/news-1.png" alt="Tea discount promotion" class="w-full rounded-lg" />
+          <p class="text-[#777777] text-xs sm:text-sm">Feb 05, 2027</p>
+          <h3 class="font-bold text-base sm:text-lg md:text-xl">
+            Collecting 8 points for discount
+          </h3>
+          <p class="text-[#777777] text-xs sm:text-sm md:text-base leading-relaxed">
+            There are many variations of passages of Lorem Ipsum available.
+          </p>
+          <a href="#" class="font-bold inline-block hover:text-[#FF8938] transition-colors text-sm md:text-base link-underline">Learn More</a>
+        </div>
+        <!-- card 2 -->
+        <div class="border border-gray-200 rounded-lg p-4 md:p-5 space-y-3 md:space-y-4 hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-200">
+          <img src="images/news-2.png" alt="Tea discount promotion" class="w-full rounded-lg" />
+          <p class="text-[#777777] text-xs sm:text-sm">Feb 05, 2027</p>
+          <h3 class="font-bold text-base sm:text-lg md:text-xl">
+            Collecting 8 points for discount
+          </h3>
+          <p class="text-[#777777] text-xs sm:text-sm md:text-base leading-relaxed">
+            There are many variations of passages of Lorem Ipsum available.
+          </p>
+          <a href="#" class="font-bold inline-block hover:text-[#FF8938] transition-colors text-sm md:text-base link-underline">Learn More</a>
+        </div>
+        <!-- card 3 -->
+        <div class="border border-gray-200 rounded-lg p-4 md:p-5 space-y-3 md:space-y-4 hover:shadow-2xl transition-all duration-300 card-hover animate-fadeInUp delay-300">
+          <img src="images/news-3.png" alt="Tea discount promotion" class="w-full rounded-lg" />
+          <p class="text-[#777777] text-xs sm:text-sm">Feb 05, 2027</p>
+          <h3 class="font-bold text-base sm:text-lg md:text-xl">
+            Collecting 8 points for discount
+          </h3>
+          <p class="text-[#777777] text-xs sm:text-sm md:text-base leading-relaxed">
+            There are many variations of passages of Lorem Ipsum available.
+          </p>
+          <a href="#" class="font-bold inline-block hover:text-[#FF8938] transition-colors text-sm md:text-base link-underline">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#FFF0E6] mt-16 md:mt-24 fade-in-section">
+      <div class="container mx-auto px-6 md:px-8 lg:px-12 py-8 sm:py-12 md:py-16 space-y-6 md:space-y-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
+        <img src="images/cup.png" alt="Tea House logo" class="w-10 sm:w-12 md:w-auto" />
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 md:gap-10">
+          <p class="text-[#494949] text-base sm:text-lg md:text-xl font-medium text-center sm:text-left">Ready to get started?</p>
+          <button
+            class="py-2.5 sm:py-3 px-5 sm:px-6 rounded-lg text-white font-bold bg-gradient-to-r from-[#FF8938] to-[#F00214] hover:shadow-2xl transition-all duration-300 text-sm sm:text-base whitespace-nowrap btn-gradient hover:scale-105"
+          >
+            Get Started
+          </button>
+        </div>
+      </div>
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-[25px] text-center sm:text-left pt-6 md:pt-8"
+      >
+        <ul class="space-y-3">
+          <li class="font-extrabold text-lg md:text-xl mb-4"><a href="">Quick Links</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Home</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">About Us</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Insurance</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Privacy Policy</a></li>
+        </ul>
+        <ul class="space-y-3">
+          <li class="font-extrabold text-lg md:text-xl mb-4"><a href="">Our Service</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Life Insurance</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Car Insurance</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Health Insurance</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">House Insurance</a></li>
+        </ul>
+        <ul class="space-y-3">
+          <li class="font-extrabold text-lg md:text-xl mb-4"><a href="">Help</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">FAQs</a></li>
+          <li class="text-[#777777] text-sm md:text-base"><a href="" class="hover:text-[#FF8938] transition-colors link-underline">Contact Us</a></li>
+        </ul>
+        <div class="space-y-4 md:space-y-5">
+          <h2 class="font-extrabold text-lg sm:text-xl md:text-2xl">Subscribe to our<br class="hidden sm:block" /> newsletter</h2>
+          <div class="flex gap-2 sm:gap-3">
+            <input
+              type="email"
+              placeholder="Email address"
+              class="border-b-2 border-gray-300 pb-2 outline-none w-full bg-transparent focus:border-[#FF8938] transition-colors text-sm md:text-base"
+            />
+            <button
+              class="h-7 w-7 sm:h-8 sm:w-8 rounded-full text-white font-bold bg-gradient-to-r from-[#FF8938] to-[#F00214] hover:shadow-2xl transition-all duration-300 flex items-center justify-center flex-shrink-0 hover:scale-110 hover:rotate-12"
+            >
+              <i class="fa-solid fa-arrow-right text-xs sm:text-sm"></i>
+            </button>
+          </div>
+          <div class="flex gap-4 sm:gap-5 justify-center sm:justify-start">
+            <a href="#" class="text-gray-700 hover:text-[#FF8938] transition-all duration-300 hover:scale-125 hover:-translate-y-1"><i class="fa-brands fa-facebook-f text-base sm:text-lg"></i></a>
+            <a href="#" class="text-gray-700 hover:text-[#FF8938] transition-all duration-300 hover:scale-125 hover:-translate-y-1"><i class="fa-brands fa-twitter text-base sm:text-lg"></i></a>
+            <a href="#" class="text-gray-700 hover:text-[#FF8938] transition-all duration-300 hover:scale-125 hover:-translate-y-1"><i class="fa-brands fa-instagram text-base sm:text-lg"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="text-[#777777] text-center text-xs sm:text-sm md:text-base pt-6 md:pt-8 border-t border-gray-300">
+        © 2027 UIDesign.to - All rights reserved.
+      </p>
+      </div>
+    </footer>
+    
+    <script>
+      // Intersection Observer for fade-in animations on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all fade-in sections
+      document.querySelectorAll('.fade-in-section').forEach(section => {
+        observer.observe(section);
+      });
+      
+      // Smooth scroll for links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href !== '#' && href !== '') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          }
+        });
+      });
+    </script>
   </body>
 </html>
